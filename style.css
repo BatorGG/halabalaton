@@ -389,7 +389,7 @@ p {
 }
 
 .hero h1 {
-    font-size: clamp(66px, 8.5vw, 126px);
+    font-size: clamp(66px, 8.5vw, 86px);
     line-height: 1.01;
     letter-spacing: -.055em;
     max-width: 950px;
@@ -397,7 +397,7 @@ p {
 }
 
 .hero-content>p:not(.eyebrow) {
-    font-size: clamp(15px, 1.3vw, 18px);
+    font-size: clamp(13px, 1.3vw, 16px);
     color: #f3f1e8;
     max-width: 445px;
     line-height: 1.7;
@@ -1428,7 +1428,7 @@ p {
     }
 
     .booking-copy h2 {
-        font-size: 65px
+        font-size: 45px
     }
 
     .booking-form {
@@ -1552,3 +1552,16 @@ p {
 .gallery-photo[hidden] {
     display: none;
 }
+.location-map {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 42vw, 500px);
+    border: 0;
+    background: var(--paper)
+}
+
+#map-link {
+    margin-top: 16px;
+    white-space: nowrap
+}
+

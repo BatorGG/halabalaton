@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALA Balatonfüred | ÁSZF és házirend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>:root {
+    --ivory: #f8f6f0;
+    --paper: #fffdf9;
+    --ink: #29352d;
+    --muted: #697168;
+    --olive: #65765c;
+    --olive-dark: #455641;
+    --sand: #e7dfd1;
+    --line: #d9dbd1;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+    --shell: 1200px;
+    --gutter: clamp(22px, 5vw, 70px)
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--ivory);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75
+}
+
+body:has(dialog[open]) {
+    overflow: hidden
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #c7c9b9
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #ac925c;
+    outline-offset: 4px
+}
+
+svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0
+}
+
+.symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden
+}
+
+.shell {
+    width: min(calc(100% - var(--gutter)*2), var(--shell));
+    margin-inline: auto
+}
+
+.section {
+    padding-block: clamp(75px, 9vw, 135px)
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.045em
+}
+
+h2 {
+    font-size: clamp(39px, 5vw, 66px)
+}
+
+h3 {
+    font-size: 29px
+}
+
+h1 em,
+h2 em {
+    font-weight: 400
+}
+
+p {
+    color: var(--muted)
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .21em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    margin-bottom: 21px;
+    color: var(--olive)
+}
+
+.section-number {
+    display: inline-block;
+    margin-right: 13px;
+    border-right: 1px solid currentColor;
+    padding-right: 13px;
+    letter-spacing: .08em
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 53px;
+    padding: 12px 23px;
+    background: var(--olive);
+    color: #fff;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background .22s, color .22s, transform .22s;
+    white-space: nowrap
+}
+
+.button:hover {
+    background: var(--olive-dark);
+    transform: translateY(-2px)
+}
+
+.button svg {
+    width: 19px;
+    height: 19px
+}
+
+.button-light {
+    background: var(--paper);
+    color: var(--ink)
+}
+
+.button-light:hover {
+    background: var(--sand)
+}
+
+.button-outline {
+    background: transparent;
+    border-color: var(--olive);
+    color: var(--ink)
+}
+
+.button-outline:hover {
+    background: var(--olive);
+    color: white
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--olive);
+    width: max-content;
+    max-width: 100%;
+    transition: gap .2s
+}
+
+.text-link:hover {
+    gap: 20px
+}
+
+.text-link svg {
+    width: 20px;
+    height: 20px
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 83px
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    line-height: 1.1;
+    white-space: nowrap
+}
+
+.brand-mark svg {
+    width: 43px;
+    height: 36px;
+    stroke: none
+}
+
+.brand-sub {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .43em;
+    margin-top: 5px
+}
+
+.nav-links {
+    display: flex;
+    gap: clamp(18px, 3vw, 39px);
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500
+}
+
+.nav-links a {
+    position: relative;
+    padding: 8px 0
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width .2s
+}
+
+.nav-links a:hover::after {
+    width: 100%
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding: 19px 0;
+    font-size: 10px;
+    color: var(--muted)
+}
+
+
+[hidden]{display:none!important}
+html{scroll-behavior:auto;scroll-padding-top:0}
+header{border-bottom:1px solid var(--line);background:var(--ivory)}
+.tools{display:flex;align-items:center;gap:14px;font-weight:600;font-size:13px}
+.tools .button{margin-left:10px;min-height:44px}
+.nav-links a[aria-current]::after{width:100%}
+.tools a[aria-current]{border-bottom:1px solid var(--olive)}
+.hero{text-align:center;padding:clamp(44px,6vw,88px) 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,66px);text-wrap:balance;overflow-wrap:anywhere}
+h1 em{color:var(--olive)}
+.date{font-size:14px;margin-top:22px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8%;padding-block:clamp(40px,5vw,76px)}
+aside{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;padding-right:10px}
+aside a{display:block;font-size:14px;line-height:1.45;padding:7px 0}
+aside a:hover,article a:hover{color:var(--olive);text-decoration:underline}
+summary{cursor:pointer}
+article{max-width:760px;overflow-wrap:anywhere}
+article p,li{margin-bottom:1em;color:var(--olive-dark)}
+article a{text-decoration:underline;text-underline-offset:3px}
+h2{font-size:clamp(28px,3vw,38px);margin:1.6em 0 .8em;border-top:1px solid var(--line);padding-top:1.3em;scroll-margin-top:20px;break-after:avoid;text-wrap:balance}
+article>h2:first-child{margin-top:0;padding:0;border:0}
+strong,li::marker{color:var(--olive)}
+ul{padding-left:1.5em}
+.data{background:var(--paper);border:1px solid var(--line);padding:12px 5%;margin-bottom:26px}
+.data div{padding:10px 0}
+.data div+div{border-top:1px solid var(--line)}
+.footer-bottom{font-size:12px}
+@media(max-width:850px){
+.layout{display:block;padding-top:24px}
+aside{position:static;max-height:none;margin-bottom:32px}
+.nav{flex-wrap:wrap;gap:10px;min-height:68px;padding:14px 0 8px}
+.nav-links{order:3;width:100%;justify-content:center;gap:28px}
+.brand{font-size:15px}
+.brand-mark svg{width:36px}
+.tools{gap:10px;font-size:12px}
+.tools .button{min-height:38px;font-size:11px;padding:8px 10px;margin-left:0}
+}
+@media(max-width:360px){.nav{justify-content:center}.tools{width:100%;justify-content:center}}
+@media print{body{background:white;color:black;font-size:10pt}.shell{width:100%}.nav-links,.tools,aside,footer{display:none}.layout{display:block;padding:15px 0}.hero{padding:14px}h1{font-size:24pt}h2{font-size:16pt}.data{padding:0;border:0}.data div{padding:3px}a{color:inherit;text-decoration:none}}
+</style></head><body><main id="aszf" lang="hu">
+<header><div class="nav shell"><a class="brand" href="index.html" aria-label="HALA Balaton"><span class="brand-mark"><svg viewBox="0 0 48 36" fill="none"><path d="M5 24h38M10 29h28M17 34h14M14 20a10 10 0 0 1 20 0M24 2v5M7 8l4 4m30-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>HALA<span class="brand-sub">BALATON</span></span></a><nav class="nav-links"><a href="#aszf" aria-current="page">ÁSZF</a><a href="#hazirend">Házirend</a></nav>
+<div class="tools"><a href="#aszf" aria-current="page">HU</a><a href="#terms">EN</a><button class="button" onclick="window.print()">Nyomtatás</button></div></div></header>
+<div class="hero shell"><div class="eyebrow">Szálláshely-szolgáltatás – Balatonfüred</div><h1>Általános szerződési <em>feltételek</em></h1><div class="date">Hatályos: 2026. december 7. napjától</div></div><div class="layout shell"><aside><details open><summary class="eyebrow">Tartalomjegyzék</summary><a href="#aszf-1">1. A szolgáltató adatai</a>
+<a href="#aszf-2">2. Az ÁSZF hatálya és tárgya</a>
+<a href="#aszf-3">3. Foglalás és a szerződés létrejötte</a>
+<a href="#aszf-4">4. A szolgáltatás díja és a fizetés</a>
+<a href="#aszf-5">5. Érkezés, tartózkodás és távozás</a>
+<a href="#aszf-6">6. A ház és a szolgáltatások használata</a>
+<a href="#aszf-7">7. A Házirend elfogadása</a>
+<a href="#aszf-8">8. Lemondás és a foglalás módosítása</a>
+<a href="#aszf-9">9. A Szolgáltató elállása és a szolgáltatás meghiúsulása</a>
+<a href="#aszf-10">10. Károkozás és felelősség</a>
+<a href="#aszf-11">11. Panaszkezelés</a>
+<a href="#aszf-12">12. Adatkezelés</a>
+<a href="#aszf-13">13. Elállási jog</a>
+<a href="#aszf-14">14. Záró rendelkezések</a>
+</details></aside>
+<article><h2 id="aszf-1">1. A szolgáltató adatai</h2>
+<p data-i="6">A szálláshely-szolgáltató (a továbbiakban: Szolgáltató) adatai:</p>
+<div class="data"><div data-i="7"><b>Név:</b> Kárpáti Éva Stella</div>
+<div data-i="8"><b>Lakcím:</b> 1021 Budapest, Szerb Antal u. 7/b</div>
+<div data-i="9"><b>Adószám:</b> 926220483-1-41</div>
+<div data-i="10"><b>Statisztikai számjel:</b> 92620483-5520-233-01</div>
+<div data-i="11"><b>NTAK regisztrációs szám:</b> MA26133282</div>
+<div data-i="12"><b>Szálláshely-üzemeltetési nyilvántartási szám:</b> ...</div>
+<div data-i="13"><b>Székhely / levelezési cím:</b> 1021 Budapest, Szerb Antal u. 7/b</div>
+<div data-i="14"><b>Telefonszám:</b> <a href="tel:+36306545433">+36 30 6545433</a></div>
+<div data-i="15"><b>E-mail-cím:</b> <a href="mailto:halabalaton@gmail.com">halabalaton@gmail.com</a></div>
+<div data-i="16"><b>Honlap:</b> <a href="https://www.halabalaton.hu">www.halabalaton.hu</a></div>
+</div>
+<p data-i="17"><b>A szálláshely adatai:</b></p>
+<div class="data"><div data-i="18"><b>Elnevezés:</b> HALA</div>
+<div data-i="19"><b>Cím:</b> 8230 Balatonfüred, Halasi köz HRSZ. 4677</div>
+<div data-i="20"><b>Szálláshely típusa:</b> magánszálláshely</div>
+<div data-i="21"><b>Befogadóképesség:</b> legfeljebb 8 fő</div>
+<div data-i="22"><b>Szálláshely besorolása:</b> teljes ház, kizárólagos használattal.</div>
+</div>
+<h2 id="aszf-2">2. Az ÁSZF hatálya és tárgya</h2>
+<p data-i="24"><strong>2.1.</strong> Jelen Általános Szerződési Feltételek (a továbbiakban: ÁSZF) a Szolgáltató által üzemeltetett HALA szálláshelyen nyújtott szálláshely-szolgáltatás igénybevételének feltételeit tartalmazza.</p>
+<p data-i="25"><strong>2.2.</strong> Az ÁSZF hatálya kiterjed a Szolgáltatóra, valamint a szálláshely-szolgáltatást megrendelő természetes személyre (a továbbiakban: Vendég), továbbá a foglalás keretében a szálláshelyet igénybe vevő valamennyi személyre.</p>
+<p data-i="26"><strong>2.3.</strong> A szálláshely teljes házként, kizárólagos használatra vehető igénybe. A Szolgáltató a foglalás időtartama alatt más vendéget nem helyez el az ingatlanban.</p>
+<p data-i="27"><strong>2.4.</strong> A szálláshely legfeljebb 8 fő egyidejű elhelyezésére alkalmas. A foglalásban megadott vendéglétszám nem haladhatja meg ezt a létszámot.</p>
+<p data-i="28"><strong>2.5.</strong> Jelen ÁSZF a honlapon közzétett, illetve a Vendég részére a foglalás során megküldött feltételekkel együtt alkalmazandó. Az egyedi foglalás visszaigazolásában szereplő, külön elfogadott feltételek az adott foglalás tekintetében irányadók.</p>
+<h2 id="aszf-3">3. Foglalás és a szerződés létrejötte</h2>
+<p data-i="30"><strong>3.1.</strong> A szálláshely foglalása történhet a HALA honlapján, e-mailben, telefonon vagy a Szolgáltató által igénybe vett szállásközvetítő felületen keresztül.</p>
+<p data-i="31"><strong>3.2.</strong> A foglalási igénynek tartalmaznia kell:</p>
+<ul><li data-i="32">a Vendég nevét és elérhetőségét;</li>
+<li data-i="33">az érkezés és távozás tervezett időpontját;</li>
+<li data-i="34">a vendégek számát;</li>
+<li data-i="35">a Vendég egyéb, a foglalás teljesítéséhez szükséges közléseit.</li>
+</ul>
+<p data-i="36"><strong>3.3.</strong> A Szolgáltató a foglalási igényt írásban visszaigazolja. A visszaigazolás tartalmazza a foglalás lényeges adatait, a szolgáltatás díját, a fizetési feltételeket és a lemondási szabályokat.</p>
+<p data-i="37"><strong>3.4.</strong> A szálláshely-szolgáltatási szerződés a Szolgáltató foglalást elfogadó visszaigazolásával és a Vendég által meghatározott fizetési határidőn belül teljesített fizetéssel jön létre.</p>
+<p data-i="38"><strong>3.5.</strong> A Vendég a foglalás véglegesítésével kijelenti, hogy jelen ÁSZF rendelkezéseit megismerte, megértette és elfogadta.</p>
+<p data-i="39"><strong>3.6.</strong> A foglalást végző személy felel azért, hogy a vele együtt érkező valamennyi vendég megismerje és betartsa az ÁSZF, valamint a Házirend rendelkezéseit.</p>
+<h2 id="aszf-4">4. A szolgáltatás díja és a fizetés</h2>
+<p data-i="41"><strong>4.1.</strong> A szálláshely mindenkori díját a Szolgáltató a honlapon, illetve az egyedi ajánlatban vagy visszaigazolásban tünteti fel.</p>
+<p data-i="42"><strong>4.2.</strong> A feltüntetett szállásdíj a teljes ház kizárólagos használatára vonatkozik, a visszaigazolásban meghatározott időtartamra és vendéglétszámra.</p>
+<p data-i="43"><strong>4.3.</strong> A foglalás előrefizetéssel történik. A Vendég a teljes szállásdíjat a visszaigazolásban megjelölt határidőig köteles megfizetni.</p>
+<p data-i="44"><strong>4.4.</strong> A fizetés módja:</p>
+<ul><li data-i="45">banki átutalás;</li>
+</ul>
+<p data-i="47"><strong>4.5.</strong> Amennyiben a fizetés a megadott határidőig nem érkezik meg, a Szolgáltató jogosult a foglalást törölni. Erről a Vendéget előzetesen, írásban értesíti.</p>
+<p data-i="48"><strong>4.6.</strong> A Szolgáltató a befizetett összegről a hatályos jogszabályoknak megfelelő bizonylatot állít ki.</p>
+<p data-i="49"><strong>4.7.</strong> A szállásdíj nem tartalmazza az idegenforgalmi adót (IFA), amelynek mértéke Balatonfüreden 2026-ban 740 Ft/fő/vendégéjszaka. Az adót a Vendég a Szolgáltató részére köteles megfizetni, aki azt a hatályos jogszabályok szerint beszedi és az önkormányzatnak befizeti. Az adó megfizetése alóli jogszabályi mentességek az arra jogosult vendégeket megilletik. Az adó mértéke a mindenkor hatályos önkormányzati rendelet szerint változhat.</p>
+<p data-i="50"><strong>4.8.</strong> A foglalásban nem szereplő, külön díjköteles szolgáltatások ellenértékét a Vendég az adott szolgáltatás igénybevétele előtt vagy a Szolgáltatóval egyeztetett módon fizeti meg.</p>
+<h2 id="aszf-5">5. Érkezés, tartózkodás és távozás</h2>
+<p data-i="52"><strong>5.1.</strong> A szálláshely az alábbi időpontoktól vehető igénybe:</p>
+<ul><li data-i="53">Érkezés (check-in): 15 órától.</li>
+<li data-i="54">Távozás (check-out): 10 óráig.</li>
+</ul>
+<p data-i="55"><strong>5.2.</strong> Korábbi érkezés vagy későbbi távozás kizárólag a Szolgáltató előzetes hozzájárulásával, a rendelkezésre állás függvényében lehetséges.</p>
+<p data-i="56"><strong>5.3.</strong> A Vendég köteles a foglaláskor megadott vendéglétszámot betartani. A szálláshelyen kizárólag a bejelentett és regisztrált vendégek tartózkodhatnak.</p>
+<p data-i="57"><strong>5.4.</strong> A szálláshelyre történő bejelentkezés során a Vendég és a vele érkező valamennyi személy köteles a jogszabályban előírt személyazonosító okmányát bemutatni az adatrögzítéshez. Az okmány bemutatásának megtagadása esetén a Szolgáltató a jogszabály alapján köteles megtagadni a szálláshely-szolgáltatást.</p>
+<p data-i="58"><strong>5.5.</strong> A Vendég a szálláshelyet és annak berendezéseit rendeltetésszerűen, gondosan köteles használni.</p>
+<p data-i="59"><strong>5.6.</strong> A Vendég a távozáskor köteles a szálláshelyet rendezett állapotban, a berendezési tárgyakat és felszereléseket eredeti helyükön hátrahagyva átadni.</p>
+<h2 id="aszf-6">6. A ház és a szolgáltatások használata</h2>
+<p data-i="61"><strong>6.1.</strong> A HALA a teljes ház és a hozzá tartozó, a foglalásban feltüntetett területek kizárólagos használatát biztosítja.</p>
+<p data-i="62"><strong>6.2.</strong> A szálláshelyen található berendezések, gépek, eszközök és szabadidős létesítmények kizárólag rendeltetésüknek megfelelően használhatók.</p>
+<p data-i="63"><strong>6.3.</strong> A Szolgáltató a szálláshelyhez kapcsolódó egyes kiegészítő szolgáltatásokat – különösen a borospince, biliárd, medence, jacuzzi, nyári konyha, grillező, pizzasütő, pétanque-pálya és egyéb kültéri létesítmények használatát – szezonálisan, az időjárás, a műszaki állapot és az üzemeltetési feltételek függvényében biztosítja.</p>
+<p data-i="64"><strong>6.4.</strong> A szezonális szolgáltatások elérhetőségéről a Szolgáltató a foglalás előtt tájékoztatást ad. A Vendég tudomásul veszi, hogy az időjárás vagy előre nem látható műszaki ok miatt egyes szolgáltatások átmenetileg nem vehetők igénybe.</p>
+<p data-i="65"><strong>6.5.</strong> A szezonálisan vagy külön díj ellenében igénybe vehető szolgáltatások körét, feltételeit és díját a Szolgáltató az aktuális ajánlatban vagy a honlapon teszi közzé.</p>
+<p data-i="66"><strong>6.6.</strong> A Vendég köteles a kültéri létesítményeket, különösen a medencét, a jacuzzit, a grillezőt és a tűzrakóhelyet fokozott körültekintéssel használni, valamint a vonatkozó biztonsági előírásokat betartani.</p>
+<p data-i="67"><strong>6.7.</strong> A gyermekek biztonságáért és felügyeletéért a szülő vagy a gyermekkel érkező felnőtt felel.</p>
+<p data-i="68"><strong>6.8.</strong> A szálláshelyen tartott rendezvény, összejövetel vagy a foglalásban nem szereplő személyek meghívása kizárólag a Szolgáltató előzetes hozzájárulásával lehetséges.</p>
+<p data-i="69"><strong>6.9.</strong> A dohányzásra, háziállatok elhelyezésére, csendes pihenőre, tűzhasználatra és egyéb használati szabályokra a külön Házirend rendelkezései vonatkoznak.</p>
+<p data-i="70"><strong>6.10.</strong> Egy hetet meghaladó tartózkodás esetén a szállásdíj heti egy alkalommal történő takarítást tartalmaz, amely magában foglalja az ágynemű és a törölközők cseréjét is. A takarítás időpontját a Szolgáltató előzetesen egyezteti a Vendéggel.</p>
+<h2 id="aszf-7">7. A Házirend elfogadása</h2>
+<p data-i="72"><strong>7.1.</strong> A szálláshely használatának kötelező feltétele a HALA külön dokumentumban közzétett Házirendjének megismerése és betartása.</p>
+<p data-i="73"><strong>7.2.</strong> A foglalást végző Vendég a foglalás véglegesítésekor, illetve legkésőbb az érkezés előtt írásban nyilatkozik arról, hogy a Házirendet elolvasta, megértette és elfogadta.</p>
+<p data-i="74"><strong>7.3.</strong> A foglalást végző Vendég köteles gondoskodni arról, hogy a vele érkező valamennyi személy is megismerje és betartsa a Házirend rendelkezéseit.</p>
+<p data-i="75"><strong>7.4.</strong> A Házirend súlyos vagy ismételt megszegése esetén a Szolgáltató jogosult a szerződést felmondani, és a szálláshely további használatát megtiltani, amennyiben a jogszabályi feltételek fennállnak.</p>
+<h2 id="aszf-8">8. Lemondás és a foglalás módosítása</h2>
+<p data-i="77"><strong>8.1.</strong> A Vendég a foglalást írásban, e-mailben mondhatja le. A lemondás időpontjának a Szolgáltató e-mail-címére történő beérkezés időpontja minősül. Közvetítőn keresztül történt foglalás esetén a lemondást az adott közvetítő felületén kell kezdeményezni.</p>
+<p data-i="78"><strong>8.2.</strong> A foglalás lemondására az alábbi feltételek vonatkoznak:</p>
+<ul><li data-i="79">Az érkezés előtt legalább 15 nappal történő lemondás esetén a Szolgáltató a befizetett szállásdíj teljes összegét visszatéríti.</li>
+<li data-i="80">Az érkezés előtt 8–14 nappal történő lemondás esetén a befizetett szállásdíj 50%-a visszatérítésre kerül.</li>
+<li data-i="81">Az érkezés előtt 7 napon belüli lemondás esetén a befizetett szállásdíj nem téríthető vissza.</li>
+</ul>
+<p data-i="82"><strong>8.3.</strong> A visszatérítés a lemondás elfogadásától számított 5 munkanapon belül, a Vendég által megadott bankszámlára történik.</p>
+<p data-i="83"><strong>8.4.</strong> A foglalás időpontjának vagy időtartamának módosítása kizárólag a Szolgáltató előzetes írásbeli jóváhagyásával, a szabad kapacitás függvényében lehetséges. Az időpont módosítása esetén az új időszakra érvényes árak alkalmazhatók.</p>
+<p data-i="84"><strong>8.5.</strong> A Vendég korábbi távozása esetén a már megfizetett, de igénybe nem vett éjszakák díja nem jár vissza.</p>
+<p data-i="85"><strong>8.6.</strong> Amennyiben a Vendég a lefoglalt időpontban nem jelenik meg, és távolmaradását előzetesen nem jelzi, a foglalás lemondottnak minősül, és a befizetett szállásdíj nem téríthető vissza.</p>
+<p data-i="86"><strong>8.7.</strong> A Szolgáltató által elháríthatatlan, a szerződés teljesítését akadályozó körülmény (vis maior) esetén a felek egyeztetnek a foglalás új időpontra történő áthelyezéséről vagy a befizetett összeg visszatérítéséről.</p>
+<h2 id="aszf-9">9. A Szolgáltató elállása és a szolgáltatás meghiúsulása</h2>
+<p data-i="88"><strong>9.1.</strong> Amennyiben a Szolgáltató érdekkörében felmerült okból a szálláshely-szolgáltatás nem teljesíthető, a Szolgáltató erről haladéktalanul tájékoztatja a Vendéget.</p>
+<p data-i="89"><strong>9.2.</strong> Ilyen esetben a Szolgáltató – a Vendég választása szerint – megfelelő alternatív szálláshelyet ajánl fel, vagy a befizetett szállásdíjat teljes egészében visszatéríti.</p>
+<p data-i="90"><strong>9.3.</strong> A visszatérítés nem érinti a Vendég jogszabályon alapuló esetleges további igényeit.</p>
+<h2 id="aszf-10">10. Károkozás és felelősség</h2>
+<p data-i="92"><strong>10.1.</strong> A Vendég felelős a saját maga, valamint az általa meghívott vagy vele együtt érkező személyek által okozott károkért.</p>
+<p data-i="93"><strong>10.2.</strong> A Vendég köteles a Szolgáltatót haladéktalanul tájékoztatni minden olyan kárról, meghibásodásról vagy rendellenességről, amely a szálláshelyen való tartózkodása alatt keletkezik vagy észlelhető.</p>
+<p data-i="94"><strong>10.3.</strong> A Vendég köteles megtéríteni az általa vagy a vele együtt érkező személyek által szándékosan vagy gondatlanul okozott, igazolt károkat.</p>
+<p data-i="95"><strong>10.4.</strong> A Szolgáltató nem felel a Vendég által a szálláshelyen hagyott személyes tárgyakért, kivéve, ha a kár a Szolgáltató jogszabály szerint fennálló felelősségi körébe tartozik.</p>
+<p data-i="96"><strong>10.5.</strong> A Szolgáltató nem felel az olyan károkért, amelyek a Vendég nem rendeltetésszerű használatából, saját magatartásából vagy a biztonsági előírások megszegéséből erednek.</p>
+<p data-i="97"><strong>10.6.</strong> A jelen pont rendelkezései nem korlátozzák a Szolgáltató jogszabály alapján fennálló felelősségét.</p>
+<h2 id="aszf-11">11. Panaszkezelés</h2>
+<p data-i="99"><strong>11.1.</strong> A Vendég a szálláshely-szolgáltatással kapcsolatos észrevételeit és panaszait az alábbi elérhetőségeken teheti meg:</p>
+<div class="data"><div data-i="100"><b>E-mail:</b> <a href="mailto:evastella.karpati@gmail.com">evastella.karpati@gmail.com</a></div>
+<div data-i="101"><b>Telefon:</b> <a href="tel:+36306545433">+36 30 6545433</a></div>
+<div data-i="102"><b>Levelezési cím:</b> 1021 Budapest, Szerb Antal u. 7/b</div>
+</div>
+<p data-i="103"><strong>11.2.</strong> A Szolgáltató a panaszt a hatályos fogyasztóvédelmi jogszabályoknak megfelelően kivizsgálja és írásban megválaszolja.</p>
+<p data-i="104"><strong>11.3.</strong> A fogyasztóvédelmi jogvita rendezésére a Vendég jogosult békéltető testülethez fordulni. A Szolgáltató székhelye szerint illetékes békéltető testület:</p>
+<p data-i="105"><b>Budapesti Békéltető Testület</b></p>
+<div class="data"><div data-i="106"><b>Székhely:</b> 1016 Budapest, Krisztina krt. 99. I. em. 111.</div>
+<div data-i="107"><b>Levelezési cím:</b> 1253 Budapest, Pf. 10.</div>
+<div data-i="108"><b>Telefon:</b> <a href="tel:+3614882131">+36 1 488 2131</a></div>
+<div data-i="109"><b>E-mail:</b> <a href="mailto:bekelteto.testulet@bkik.hu">bekelteto.testulet@bkik.hu</a></div>
+<div data-i="110"><b>Honlap:</b> <a href="https://bekeltet.bkik.hu">bekeltet.bkik.hu</a></div>
+</div>
+<p data-i="111"><strong>11.4.</strong> A Vendég a fogyasztóvédelmi hatósághoz is fordulhat, amennyiben álláspontja szerint a Szolgáltató fogyasztóvédelmi jogszabályt sértett.</p>
+<p data-i="112"><strong>11.5.</strong> A felek esetleges jogvitájukat elsősorban békés úton kísérlik meg rendezni. Ennek eredménytelensége esetén a jogvita elbírálására a hatáskörrel és illetékességgel rendelkező magyar bíróság jogosult.</p>
+<h2 id="aszf-12">12. Adatkezelés</h2>
+<p data-i="114"><strong>12.1.</strong> A Szolgáltató a Vendégek személyes adatait a szálláshely-szolgáltatás teljesítéséhez, a jogszabályban előírt vendégnyilvántartási kötelezettségek teljesítéséhez, a számlázáshoz és az esetleges jogviták rendezéséhez szükséges mértékben kezeli.</p>
+<p data-i="115"><strong>12.2.</strong> A személyes adatok kezelésének részletes szabályait a Szolgáltató külön Adatkezelési Tájékoztatója tartalmazza, amely a ... címen érhető el.</p>
+<p data-i="116"><strong>12.3.</strong> A Vendég a foglalás véglegesítésével tudomásul veszi, hogy személyes adatainak kezelése a szolgáltatás teljesítéséhez és a jogszabályi kötelezettségek teljesítéséhez szükséges.</p>
+<h2 id="aszf-13">13. Elállási jog</h2>
+<p data-i="118"><strong>13.1.</strong> A Vendég tudomásul veszi, hogy a meghatározott időpontra vagy időszakra szóló szálláshely-szolgáltatás esetében a fogyasztót a 45/2014. (II. 26.) Korm. rendelet 29. § (1) bekezdésében foglaltak alapján nem illeti meg az indokolás nélküli elállási, illetve felmondási jog.</p>
+<p data-i="119"><strong>13.2.</strong> A foglalás lemondására ezért a jelen ÁSZF 8. pontjában meghatározott feltételek vonatkoznak.</p>
+<h2 id="aszf-14">14. Záró rendelkezések</h2>
+<p data-i="121"><strong>14.1.</strong> Jelen ÁSZF-ben nem szabályozott kérdésekben a magyar jog, különösen a Polgári Törvénykönyvről szóló 2013. évi V. törvény, valamint a szálláshely-szolgáltatásra és fogyasztóvédelemre vonatkozó hatályos jogszabályok rendelkezései irányadók.</p>
+<p data-i="122"><strong>14.2.</strong> A Szolgáltató jogosult jelen ÁSZF módosítására. A módosított rendelkezések a közzétételüket követően létrejött foglalásokra alkalmazandók. A már visszaigazolt foglalásokra az azok létrejöttekor hatályos feltételek vonatkoznak, kivéve, ha a módosítást jogszabály írja elő, vagy a felek másként állapodnak meg.</p>
+<p data-i="123"><strong>14.3.</strong> Jelen ÁSZF a honlapon történő közzététel napjától hatályos.</p>
+<p data-i="124">Kelt: Balatonfüred, 2026. december 7.</p>
+<p data-i="125">HALA – Szolgáltató</p>
+</article></div><footer class="footer-bottom shell"><a href="index.html">HALA BALATON</a><a href="#aszf">↑ Vissza az elejére</a></footer></main><main id="terms" lang="en">
+<header><div class="nav shell"><a class="brand" href="index.html" aria-label="HALA Balaton"><span class="brand-mark"><svg viewBox="0 0 48 36" fill="none"><path d="M5 24h38M10 29h28M17 34h14M14 20a10 10 0 0 1 20 0M24 2v5M7 8l4 4m30-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>HALA<span class="brand-sub">BALATON</span></span></a><nav class="nav-links"><a href="#terms" aria-current="page">Terms &amp; Conditions</a><a href="#house-rules">House Rules</a></nav>
+<div class="tools"><a href="#aszf">HU</a><a href="#terms" aria-current="page">EN</a><button class="button" onclick="window.print()">Print</button></div></div></header>
+<div class="hero shell"><div class="eyebrow">Accommodation Services – Balatonfüred</div><h1>General terms and <em>conditions</em></h1><div class="date">Effective as of: 7 December 2026</div></div><div class="layout shell"><aside><details open><summary class="eyebrow">Contents</summary><a href="#terms-1">1. Service Provider Details</a>
+<a href="#terms-2">2. Scope and Subject of the General Terms and Conditions</a>
+<a href="#terms-3">3. Booking and Formation of the Contract</a>
+<a href="#terms-4">4. Accommodation Fees and Payment</a>
+<a href="#terms-5">5. Arrival, Stay and Departure</a>
+<a href="#terms-6">6. Use of the House and Its Facilities</a>
+<a href="#terms-7">7. Acceptance of the House Rules</a>
+<a href="#terms-8">8. Cancellation and Modification of Bookings</a>
+<a href="#terms-9">9. Withdrawal by the Service Provider and Failure to Provide the Service</a>
+<a href="#terms-10">10. Damage and Liability</a>
+<a href="#terms-11">11. Complaints and Dispute Resolution</a>
+<a href="#terms-12">12. Data Protection</a>
+<a href="#terms-13">13. Right of Withdrawal</a>
+<a href="#terms-14">14. Final Provisions</a>
+</details></aside>
+<article><h2 id="terms-1">1. Service Provider Details</h2>
+<p data-i="133">The details of the accommodation service provider (hereinafter referred to as the “Service Provider”) are as follows:</p>
+<div class="data"><div data-i="134"><b>Name:</b> Kárpáti Éva Stella</div>
+<div data-i="135"><b>Residential address:</b> 1021 Budapest, Szerb Antal u. 7/b, Hungary</div>
+<div data-i="136"><b>Tax number:</b> 926220483-1-41</div>
+<div data-i="137"><b>Statistical identification number:</b> 92620483-5520-233-01</div>
+<div data-i="138"><b>NTAK registration number:</b> MA26133282</div>
+<div data-i="139"><b>Accommodation operating registration number:</b> ...</div>
+<div data-i="140"><b>Registered office / Correspondence address:</b> 1021 Budapest, Szerb Antal u. 7/b, Hungary</div>
+<div data-i="141"><b>Telephone:</b> <a href="tel:+36306545433">+36 30 6545433</a></div>
+<div data-i="142"><b>E-mail:</b> <a href="mailto:halabalaton@gmail.com">halabalaton@gmail.com</a></div>
+<div data-i="143"><b>Website:</b> <a href="https://www.halabalaton.hu">www.halabalaton.hu</a></div>
+</div>
+<p data-i="144"><b>Accommodation details:</b></p>
+<div class="data"><div data-i="145"><b>Name:</b> HALA</div>
+<div data-i="146"><b>Address:</b> 8230 Balatonfüred, Halasi köz, Plot No. 4677, Hungary</div>
+<div data-i="147"><b>Type of accommodation:</b> Private accommodation</div>
+<div data-i="148"><b>Maximum occupancy:</b> 8 guests</div>
+<div data-i="149"><b>Accommodation category:</b> Entire house, for exclusive use.</div>
+</div>
+<h2 id="terms-2">2. Scope and Subject of the General Terms and Conditions</h2>
+<p data-i="151"><strong>2.1.</strong> These General Terms and Conditions (hereinafter referred to as the “GTC”) set out the terms and conditions governing the use of accommodation services provided at HALA, operated by the Service Provider.</p>
+<p data-i="152"><strong>2.2.</strong> These GTC apply to the Service Provider and to the natural person placing a booking for the accommodation services (hereinafter referred to as the “Guest”), as well as to all persons staying at the accommodation under that booking.</p>
+<p data-i="153"><strong>2.3.</strong> The accommodation is available as an entire house for exclusive use. No other guests will be accommodated on the property by the Service Provider during the booking period.</p>
+<p data-i="154"><strong>2.4.</strong> The accommodation can accommodate a maximum of 8 guests at any one time. The number of guests specified in the booking must not exceed this limit.</p>
+<p data-i="155"><strong>2.5.</strong> These GTC shall be applied together with the terms published on the website and those provided to the Guest during the booking process. Any specific terms separately agreed upon and included in the individual booking confirmation shall prevail in respect of that particular booking.</p>
+<h2 id="terms-3">3. Booking and Formation of the Contract</h2>
+<p data-i="157"><strong>3.1.</strong> The accommodation may be booked through the HALA website, by e-mail, by telephone or via an accommodation booking platform used by the Service Provider.</p>
+<p data-i="158"><strong>3.2.</strong> A booking request must include:</p>
+<ul><li data-i="159">The Guest's name and contact details;</li>
+<li data-i="160">The intended arrival and departure dates;</li>
+<li data-i="161">The number of guests;</li>
+<li data-i="162">Any other information provided by the Guest that is necessary to fulfil the booking.</li>
+</ul>
+<p data-i="163"><strong>3.3.</strong> The Service Provider shall confirm the booking request in writing. The confirmation shall include the essential details of the booking, the accommodation fee, payment terms and cancellation policy.</p>
+<p data-i="164"><strong>3.4.</strong> The accommodation services contract shall be concluded upon the Service Provider's written confirmation accepting the booking and the Guest's payment being received within the specified payment deadline.</p>
+<p data-i="165"><strong>3.5.</strong> By finalising the booking, the Guest declares that they have read, understood and accepted the provisions of these GTC.</p>
+<p data-i="166"><strong>3.6.</strong> The person making the booking is responsible for ensuring that all accompanying guests are familiar with and comply with these GTC and the House Rules.</p>
+<h2 id="terms-4">4. Accommodation Fees and Payment</h2>
+<p data-i="168"><strong>4.1.</strong> The current accommodation rates shall be displayed by the Service Provider on the website or specified in an individual offer or booking confirmation.</p>
+<p data-i="169"><strong>4.2.</strong> The stated accommodation fee covers the exclusive use of the entire house for the period and number of guests specified in the booking confirmation.</p>
+<p data-i="170"><strong>4.3.</strong> Bookings require advance payment. The Guest must pay the full accommodation fee by the deadline specified in the booking confirmation.</p>
+<p data-i="171"><strong>4.4.</strong> Payment method:</p>
+<ul><li data-i="172">Bank transfer.</li>
+</ul>
+<p data-i="173"><strong>4.5.</strong> If payment is not received by the specified deadline, the Service Provider is entitled to cancel the booking. The Guest shall be notified of this in writing in advance.</p>
+<p data-i="174"><strong>4.6.</strong> The Service Provider shall issue the appropriate payment document in accordance with the applicable legislation.</p>
+<p data-i="175"><strong>4.7.</strong> The accommodation fee does not include the tourist tax (IFA). In 2026, the tourist tax in Balatonfüred amounts to HUF 740 per person per guest night. The Guest is required to pay this tax to the Service Provider, who shall collect it and remit it to the local municipality in accordance with the applicable legislation. Guests who qualify for a statutory exemption shall be exempt from paying the tax. The amount may change in accordance with the applicable local municipal regulations.</p>
+<p data-i="176"><strong>4.8.</strong> Any additional services not included in the booking and subject to a separate charge must be paid for by the Guest before using the service or in another manner agreed with the Service Provider.</p>
+<h2 id="terms-5">5. Arrival, Stay and Departure</h2>
+<p data-i="178"><strong>5.1.</strong> The accommodation is available from the following times:</p>
+<ul><li data-i="179">Check-in: from 3:00 pm.</li>
+<li data-i="180">Check-out: by 10:00 am.</li>
+</ul>
+<p data-i="181"><strong>5.2.</strong> Early check-in or late check-out is possible only with the prior approval of the Service Provider and subject to availability.</p>
+<p data-i="182"><strong>5.3.</strong> The Guest must adhere to the number of guests specified at the time of booking. Only guests who have been declared and registered may stay at the accommodation.</p>
+<p data-i="183"><strong>5.4.</strong> Upon check-in, the Guest and all accompanying persons must present the identification documents required by law for the purpose of recording their details. If a Guest refuses to present the required identification document, the Service Provider is legally obliged to refuse the provision of accommodation services.</p>
+<p data-i="184"><strong>5.5.</strong> The Guest must use the accommodation and its furnishings responsibly and for their intended purposes.</p>
+<p data-i="185"><strong>5.6.</strong> Upon departure, the Guest must leave the accommodation in a tidy condition, with all furniture, furnishings and equipment returned to their original places.</p>
+<h2 id="terms-6">6. Use of the House and Its Facilities</h2>
+<p data-i="187"><strong>6.1.</strong> HALA provides exclusive use of the entire house and the associated areas specified in the booking.</p>
+<p data-i="188"><strong>6.2.</strong> All furniture, appliances, equipment and recreational facilities at the accommodation may only be used for their intended purposes.</p>
+<p data-i="189"><strong>6.3.</strong> Certain additional facilities associated with the accommodation – in particular the wine cellar, billiard table, swimming pool, jacuzzi, summer kitchen, barbecue facilities, pizza oven, pétanque court and other outdoor amenities – are made available seasonally, subject to weather conditions, technical condition and operational requirements.</p>
+<p data-i="190"><strong>6.4.</strong> The Service Provider shall inform the Guest about the availability of seasonal facilities before the booking is made. The Guest acknowledges that certain facilities may be temporarily unavailable due to weather conditions or unforeseen technical issues.</p>
+<p data-i="191"><strong>6.5.</strong> The range, conditions of use and fees of seasonal facilities or services available at an additional charge shall be published by the Service Provider in the current offer or on the website.</p>
+<p data-i="192"><strong>6.6.</strong> The Guest must exercise particular care when using outdoor facilities, especially the swimming pool, jacuzzi, barbecue and fire pit, and must comply with all relevant safety instructions.</p>
+<p data-i="193"><strong>6.7.</strong> Parents or accompanying adults are responsible for the safety and supervision of children.</p>
+<p data-i="194"><strong>6.8.</strong> Any event, gathering or invitation of persons not included in the booking is permitted only with the prior consent of the Service Provider.</p>
+<p data-i="195"><strong>6.9.</strong> The separate House Rules govern smoking, pets, quiet hours, the use of fire and other rules concerning the use of the property.</p>
+<p data-i="223"><strong>6.10.</strong> In the case of stays exceeding 7 nights, the accommodation includes one cleaning service per week, including a change of bed linen and towels. The timing of the cleaning shall be agreed in advance with the Guest.</p>
+<h2 id="terms-7">7. Acceptance of the House Rules</h2>
+<p data-i="197"><strong>7.1.</strong> Familiarity with and compliance with the House Rules published by HALA in a separate document are mandatory conditions for using the accommodation.</p>
+<p data-i="198"><strong>7.2.</strong> The Guest making the booking must confirm in writing, when finalising the booking or at the latest before arrival, that they have read, understood and accepted the House Rules.</p>
+<p data-i="199"><strong>7.3.</strong> The Guest making the booking is responsible for ensuring that all accompanying persons are also familiar with and comply with the House Rules.</p>
+<p data-i="200"><strong>7.4.</strong> In the event of a serious or repeated breach of the House Rules, the Service Provider shall be entitled to terminate the contract and prohibit further use of the accommodation, provided that the statutory conditions for doing so are met.</p>
+<h2 id="terms-8">8. Cancellation and Modification of Bookings</h2>
+<p data-i="202"><strong>8.1.</strong> The Guest may cancel a booking in writing by e-mail. The cancellation shall be deemed effective at the time it is received at the Service Provider's e-mail address. In the case of bookings made through a third-party booking platform, cancellation must be initiated through that platform.</p>
+<p data-i="203"><strong>8.2.</strong> The following cancellation conditions apply:</p>
+<ul><li data-i="204">If the booking is cancelled at least 15 days before arrival, the full amount of the accommodation fee paid shall be refunded.</li>
+<li data-i="205">If the booking is cancelled 8–14 days before arrival, 50% of the accommodation fee paid shall be refunded.</li>
+<li data-i="206">If the booking is cancelled within 7 days of arrival, the accommodation fee paid is non-refundable.</li>
+</ul>
+<p data-i="207"><strong>8.3.</strong> Refunds shall be made within 5 working days of the cancellation being accepted, to the bank account provided by the Guest.</p>
+<p data-i="208"><strong>8.4.</strong> Changes to the booking dates or duration are possible only with the prior written approval of the Service Provider and subject to availability. In the event of a change of dates, the rates applicable to the new period may apply.</p>
+<p data-i="209"><strong>8.5.</strong> If the Guest departs earlier than planned, the fee for nights already paid for but not used shall not be refunded.</p>
+<p data-i="210"><strong>8.6.</strong> If the Guest fails to arrive on the booked date without having notified the Service Provider in advance, the booking shall be considered cancelled and the accommodation fee paid shall not be refunded.</p>
+<p data-i="211"><strong>8.7.</strong> In the event of force majeure or other circumstances beyond the Service Provider's control that prevent the fulfilment of the contract, the parties shall consult with each other regarding rescheduling the booking or refunding the amount paid.</p>
+<h2 id="terms-9">9. Withdrawal by the Service Provider and Failure to Provide the Service</h2>
+<p data-i="213"><strong>9.1.</strong> If the accommodation services cannot be provided for reasons attributable to the Service Provider, the Service Provider shall inform the Guest without delay.</p>
+<p data-i="214"><strong>9.2.</strong> In such cases, at the Guest's choice, the Service Provider shall offer suitable alternative accommodation or refund the full amount of the accommodation fee paid.</p>
+<p data-i="215"><strong>9.3.</strong> Such a refund shall not affect any further claims the Guest may have under applicable law.</p>
+<h2 id="terms-10">10. Damage and Liability</h2>
+<p data-i="217"><strong>10.1.</strong> The Guest shall be liable for any damage caused by themselves or by persons invited by them or staying at the accommodation with them.</p>
+<p data-i="218"><strong>10.2.</strong> The Guest must inform the Service Provider without delay of any damage, malfunction or irregularity occurring or discovered during their stay at the accommodation.</p>
+<p data-i="219"><strong>10.3.</strong> The Guest is obliged to compensate the Service Provider for any documented damage caused intentionally or negligently by themselves or by any accompanying persons.</p>
+<p data-i="220"><strong>10.4.</strong> The Service Provider shall not be liable for personal belongings left behind by the Guest at the accommodation, except where such damage falls within the scope of the Service Provider's liability under applicable law.</p>
+<p data-i="221"><strong>10.5.</strong> The Service Provider shall not be liable for damage resulting from the Guest's improper use of the accommodation, their own conduct or failure to comply with safety instructions.</p>
+<p data-i="222"><strong>10.6.</strong> Nothing in this section shall limit the Service Provider's liability where such liability is prescribed by law.</p>
+<h2 id="terms-11">11. Complaints and Dispute Resolution</h2>
+<p data-i="225"><strong>11.1.</strong> The Guest may submit comments or complaints relating to the accommodation services using the following contact details:</p>
+<div class="data"><div data-i="226"><b>E-mail:</b> <a href="mailto:evastella.karpati@gmail.com">evastella.karpati@gmail.com</a></div>
+<div data-i="227"><b>Telephone:</b> <a href="tel:+36306545433">+36 30 6545433</a></div>
+<div data-i="228"><b>Correspondence address:</b> 1021 Budapest, Szerb Antal u. 7/b, Hungary</div>
+</div>
+<p data-i="229"><strong>11.2.</strong> The Service Provider shall investigate complaints and respond in writing in accordance with the applicable consumer protection legislation.</p>
+<p data-i="230"><strong>11.3.</strong> In the event of a consumer dispute, the Guest is entitled to refer the matter to a conciliation board. The conciliation board having jurisdiction according to the registered office of the Service Provider is:</p>
+<p data-i="231"><b>Budapest Conciliation Board</b></p>
+<div class="data"><div data-i="232"><b>Registered address:</b> 1016 Budapest, Krisztina krt. 99. I. em. 111., Hungary</div>
+<div data-i="233"><b>Postal address:</b> 1253 Budapest, P.O. Box 10, Hungary</div>
+<div data-i="234"><b>Telephone:</b> <a href="tel:+3614882131">+36 1 488 2131</a></div>
+<div data-i="235"><b>E-mail:</b> <a href="mailto:bekelteto.testulet@bkik.hu">bekelteto.testulet@bkik.hu</a></div>
+<div data-i="236"><b>Website:</b> <a href="https://bekeltet.bkik.hu/">https://bekeltet.bkik.hu/</a></div>
+</div>
+<p data-i="237"><strong>11.4.</strong> The Guest may also contact the consumer protection authority if they believe that the Service Provider has violated consumer protection legislation.</p>
+<p data-i="238"><strong>11.5.</strong> The parties shall first attempt to resolve any disputes amicably. If this is unsuccessful, the dispute shall be referred to the competent Hungarian court having jurisdiction.</p>
+<h2 id="terms-12">12. Data Protection</h2>
+<p data-i="240"><strong>12.1.</strong> The Service Provider processes the Guests' personal data only to the extent necessary for the provision of accommodation services, compliance with statutory guest registration requirements, invoicing and the resolution of any potential disputes.</p>
+<p data-i="241"><strong>12.2.</strong> Detailed information regarding the processing of personal data is provided in the Service Provider's separate Privacy Notice, available at: ...</p>
+<p data-i="242"><strong>12.3.</strong> By finalising the booking, the Guest acknowledges that the processing of their personal data is necessary for the provision of the services and compliance with statutory obligations.</p>
+<h2 id="terms-13">13. Right of Withdrawal</h2>
+<p data-i="244"><strong>13.1.</strong> The Guest acknowledges that, pursuant to Section 29(1) of Government Decree No. 45/2014 (II. 26.), consumers are not entitled to exercise the right of withdrawal without giving a reason, or the right of termination, in respect of accommodation services provided for a specific date or period.</p>
+<p data-i="245"><strong>13.2.</strong> Accordingly, cancellations are subject to the conditions set out in Section 8 of these GTC.</p>
+<h2 id="terms-14">14. Final Provisions</h2>
+<p data-i="247"><strong>14.1.</strong> Any matters not regulated by these GTC shall be governed by Hungarian law, in particular Act V of 2013 on the Civil Code, as well as the applicable legislation concerning accommodation services and consumer protection.</p>
+<p data-i="248"><strong>14.2.</strong> The Service Provider reserves the right to amend these GTC. Any amendments shall apply to bookings made after their publication. Bookings already confirmed shall remain subject to the terms in force at the time of confirmation, unless an amendment is required by law or otherwise agreed by the parties.</p>
+<p data-i="249"><strong>14.3.</strong> These GTC shall enter into force on the date of their publication on the website.</p>
+<p data-i="250">Dated: Balatonfüred, 7 December 2026</p>
+<p data-i="251">HALA – Service Provider</p>
+</article></div><footer class="footer-bottom shell"><a href="index.html">HALA BALATON</a><a href="#terms">↑ Back to top</a></footer></main><main id="hazirend" lang="hu">
+<header><div class="nav shell"><a class="brand" href="index.html" aria-label="HALA Balaton"><span class="brand-mark"><svg viewBox="0 0 48 36" fill="none"><path d="M5 24h38M10 29h28M17 34h14M14 20a10 10 0 0 1 20 0M24 2v5M7 8l4 4m30-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>HALA<span class="brand-sub">BALATON</span></span></a><nav class="nav-links"><a href="#aszf">ÁSZF</a><a href="#hazirend" aria-current="page">Házirend</a></nav>
+<div class="tools"><a href="#hazirend" aria-current="page">HU</a><a href="#house-rules">EN</a><button class="button" onclick="window.print()">Nyomtatás</button></div></div></header>
+<div class="hero shell"><div class="eyebrow">HALA BALATON · BALATONFÜRED</div><h1>HALA – <em>Házirend</em></h1></div><div class="layout shell"><aside><details open><summary class="eyebrow">Tartalomjegyzék</summary><a href="#hazirend-1">1. Érkezés és távozás</a>
+<a href="#hazirend-2">2. A ház és a berendezés használata</a>
+<a href="#hazirend-3">3. Dohányzás</a>
+<a href="#hazirend-4">4. Háziállatok</a>
+<a href="#hazirend-5">5. A kert, a teraszok és a lépcsők használata</a>
+<a href="#hazirend-6">6. Medence</a>
+<a href="#hazirend-7">7. A pince, a biliárd és a kültéri sütő-főzőhelyek használata</a>
+<a href="#hazirend-8">8. Csend és a környezet tiszteletben tartása</a>
+<a href="#hazirend-9">9. Biztonság és felelősség</a>
+<a href="#hazirend-10">10. Egyéb rendelkezések</a>
+</details></aside>
+<article><p data-i="259"><b>Kedves Vendégeink!</b></p>
+<p data-i="260">Szeretettel köszöntjük Önöket a HALA-ban! Azt szeretnénk, hogy jól érezzék magukat, otthonosan használják a házat és a kertet, és közben vigyázzanak a környezetre, valamint egymás biztonságára.</p>
+<p data-i="261">Kérjük, olvassák el és tartsák be az alábbi szabályokat.</p>
+<h2 id="hazirend-1">1. Érkezés és távozás</h2>
+<p data-i="263">A ház az érkezés napján 15:00 órától foglalható el.</p>
+<p data-i="264">A távozás napján legkésőbb 10:00 óráig kérjük elhagyni a szálláshelyet.</p>
+<p data-i="265">A HALA teljes háza kizárólag az előzetesen bejelentett vendégek rendelkezésére áll.</p>
+<p data-i="266">A HALA-t legfeljebb 8 vendég kényelmes elszállásolására hirdetjük.</p>
+<p data-i="267">A vendégek látogatókat fogadhatnak, de kérjük, hogy a nagyobb létszámú összejöveteleket előzetesen egyeztessék a szállásadóval, és tartsák tiszteletben a környék nyugalmát.</p>
+<h2 id="hazirend-2">2. A ház és a berendezés használata</h2>
+<p data-i="269">Kérjük, rendeltetésszerűen használják a házat, a bútorokat, a berendezéseket és a használati tárgyakat.</p>
+<p data-i="270">Ivóvíz: A HALA csapvize kiváló minőségű, egészséges, ásványi anyagokban gazdag karsztvíz. Magas ásványianyag-tartalma miatt azonban rendkívül gyorsan vízkövesedik minden, amivel érintkezik. Igyekszünk rendszeresen eltávolítani a lerakódásokat, de kérjük, nézzék el, ha a fürdőszobában vagy a konyhai eszközökön ennek ellenére is marad némi vízkő.</p>
+<p data-i="271">A klímaberendezés használatakor kérjük, tartsák csukva az ajtókat és az ablakokat az energiahatékony működés érdekében.</p>
+<p data-i="272">A bútorokat és berendezési tárgyakat kérjük, ne mozdítsák el, illetve ne vigyék ki a házból.</p>
+<p data-i="273">A beltéri berendezési tárgyakat, textileket és dekorációkat kérjük, óvják a sérüléstől és a szennyeződéstől.</p>
+<p data-i="274">Meghibásodást, károkozást vagy balesetet kérjük, haladéktalanul jelezzenek a szállásadónak.</p>
+<p data-i="275">A vendégek által okozott károkért a vonatkozó jogszabályok szerint a károkozó felel.</p>
+<h2 id="hazirend-3">3. Dohányzás</h2>
+<p data-i="277">A ház teljes belső területén tilos a dohányzás, beleértve az elektromos cigaretta és más dohánytermékek használatát is.</p>
+<p data-i="278">Dohányozni kizárólag a kertben és a teraszokon szabad.</p>
+<p data-i="279">A cigarettacsikkeket kizárólag az erre kijelölt hamutartóba kérjük elhelyezni.</p>
+<p data-i="280">Kérjük, ügyeljenek arra, hogy a cigarettacsikkek és a parázs ne okozhassanak tüzet.</p>
+<h2 id="hazirend-4">4. Háziállatok</h2>
+<p data-i="282">Háziállat a HALA teljes területére – sem a házba, sem a kertbe – nem hozható.</p>
+<h2 id="hazirend-5">5. A kert, a teraszok és a lépcsők használata</h2>
+<p data-i="284">A kert és a kültéri pihenő-, illetve játszóterületek szabadon használhatók.</p>
+<p data-i="285">Kérjük, különösen figyeljenek a meredek lejtőkre, a teraszok széleire és a korlát nélküli szintkülönbségekre.</p>
+<p data-i="286">A kertben és a teraszokon a gyermekek csak felnőtt felügyelete mellett tartózkodhatnak.</p>
+<p data-i="287">A hosszú kerti lépcsősor közlekedésre szolgál, nem játszóhely. A lépcsőn futni, ugrálni és lökdösődni tilos.</p>
+<p data-i="288">Sötétedés után kérjük, a megvilágított közlekedési útvonalakat használják.</p>
+<p data-i="289">Esős, nedves időben a burkolatok csúszóssá válhatnak, ezért fokozott óvatosság szükséges.</p>
+<h2 id="hazirend-6">6. Medence</h2>
+<p data-i="291">A medence vízmélysége körülbelül 150 cm. Kérjük, ezt minden fürdőző vegye figyelembe.</p>
+<p data-i="292">A medencébe ugrani és fejest ugrani tilos.</p>
+<p data-i="293">A medence környezetében futni, lökdösődni és másokat a vízbe dobni tilos.</p>
+<p data-i="294">Gyermekek kizárólag folyamatos felnőtt felügyelettel használhatják a medencét. Az úszni nem tudó vendégek szintén csak megfelelő felügyelettel tartózkodhatnak a vízben.</p>
+<p data-i="295">Alkoholos befolyásoltság alatt a medence és a jacuzzi használata tilos.</p>
+<p data-i="296">Üvegpoharat és üvegtárgyat a medence környezetébe vinni tilos.</p>
+<p data-i="297">A medence körüli burkolat nedvesen csúszóssá válhat.</p>
+<p data-i="298">A medence használata saját felelősségre, a biztonsági szabályok betartásával történik.</p>
+<h2 id="hazirend-7">7. A pince, a biliárd és a kültéri sütő-főzőhelyek használata</h2>
+<p data-i="300">Gyermekek a pincében kizárólag felnőtt kíséretében tartózkodhatnak.</p>
+<p data-i="301">A biliárdasztalt és a pince berendezését kérjük, rendeltetésszerűen használják.</p>
+<p data-i="302">A grill, a pizzasütő és a nyári konyha használatakor fokozottan ügyeljenek a tűz- és balesetvédelemre.</p>
+<p data-i="303">A tüzet és a forró sütőfelületeket gyermekektől távol kell tartani.</p>
+<p data-i="304">A sütő- és főzőhelyeket használat után kérjük, biztonságosan hagyják hátra, a tüzet ne hagyják felügyelet nélkül.</p>
+<p data-i="305">A kandalló a téli szezonban, a bekészített tűzifával használható; begyújtását és kezelését kizárólag hozzáértő felnőtt végezheti, használata pedig csak teljesen csukott kandallóajtóval megengedett.</p>
+<p data-i="306">Nyílt lángot, parazsat vagy égő anyagot felügyelet nélkül hagyni tilos.</p>
+<h2 id="hazirend-8">8. Csend és a környezet tiszteletben tartása</h2>
+<p data-i="308">Kérjük, tartsák tiszteletben a környék nyugalmát és a szomszédok pihenését.</p>
+<p data-i="309">Különösen 24:00 és 10:00 óra között kerüljék a hangoskodást és a zavaró zajokat.</p>
+<p data-i="310">A zenehallgatás és a szabadtéri összejövetelek során is kérjük, ügyeljenek a hangerőre.</p>
+<p data-i="311">A kertben és a házban keletkező hulladékot szelektíven gyűjtjük; kérjük, a megfelelően szétválogatott szemetet a pince mellett elhelyezett, feliratozott gyűjtőedényekbe helyezzék.</p>
+<p data-i="312">A kertben, a növények között és a közös használatú területeken hulladékot hagyni tilos.</p>
+<h2 id="hazirend-9">9. Biztonság és felelősség</h2>
+<p data-i="314">Kérjük, a ház és a kert használata során mindenki ügyeljen saját és társai testi épségére.</p>
+<p data-i="315">A gyermekek biztonságáért a velük érkező felnőttek felelnek; felügyeletükről folyamatosan gondoskodni kell.</p>
+<p data-i="316">A vendégek kötelesek figyelembe venni a lépcsők, a szintkülönbségek, a teraszok, a medence és a kültéri létesítmények használatával járó kockázatokat.</p>
+<p data-i="317">Tűz, baleset vagy sérülés esetén kérjük, azonnal értesítsék a szállásadót. Sürgős esetben hívják a 112-es segélyhívó számot.</p>
+<p data-i="318"><b>A szállásadó elérhetősége:</b> <a href="tel:+36306545433">+36306545433</a></p>
+<p data-i="319">A HALA címe: 8230 Balatonfüred, Halasi köz - Boróka u. (HRSZ. 4677)</p>
+<h2 id="hazirend-10">10. Egyéb rendelkezések</h2>
+<p data-i="321">A házban és a kertben talált tárgyakat, illetve az esetleges elveszett értékeket kérjük, jelezzék a szállásadónak.</p>
+<p data-i="322">Egy hetet meghaladó tartózkodás esetén hetente egy alkalommal takarítást biztosítunk, amely magában foglalja az ágynemű és a törölközők cseréjét is. A takarítás időpontját előzetesen egyeztetjük vendégeinkkel.</p>
+<p data-i="323">Távozáskor kérjük, kapcsolják le a világítást és a használaton kívüli elektromos berendezéseket, zárják be az ajtókat és ablakokat.</p>
+<p data-i="324">A kulcsokat a szállásadóval egyeztetett módon kérjük visszaadni.</p>
+<p data-i="325">A Házirendben nem szabályozott kérdésekben az Általános Szerződési Feltételek és a vonatkozó jogszabályok rendelkezései az irányadók.</p>
+<p data-i="327">Köszönjük, hogy vigyáznak a HALA-ra, és hozzájárulnak ahhoz, hogy minden vendégünk kellemesen és biztonságban tölthesse itt az idejét!</p>
+</article></div><footer class="footer-bottom shell"><a href="index.html">HALA BALATON</a><a href="#hazirend">↑ Vissza az elejére</a></footer></main><main id="house-rules" lang="en">
+<header><div class="nav shell"><a class="brand" href="index.html" aria-label="HALA Balaton"><span class="brand-mark"><svg viewBox="0 0 48 36" fill="none"><path d="M5 24h38M10 29h28M17 34h14M14 20a10 10 0 0 1 20 0M24 2v5M7 8l4 4m30-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>HALA<span class="brand-sub">BALATON</span></span></a><nav class="nav-links"><a href="#terms">Terms &amp; Conditions</a><a href="#house-rules" aria-current="page">House Rules</a></nav>
+<div class="tools"><a href="#hazirend">HU</a><a href="#house-rules" aria-current="page">EN</a><button class="button" onclick="window.print()">Print</button></div></div></header>
+<div class="hero shell"><div class="eyebrow">HALA BALATON · BALATONFÜRED</div><h1>HALA – <em>House Rules</em></h1></div><div class="layout shell"><aside><details open><summary class="eyebrow">Contents</summary><a href="#house-rules-1">1. Check-in and Check-out</a>
+<a href="#house-rules-2">2. Use of the House and Its Furnishings</a>
+<a href="#house-rules-3">3. Smoking</a>
+<a href="#house-rules-4">4. Pets</a>
+<a href="#house-rules-5">5. Use of the Garden, Terraces and Steps</a>
+<a href="#house-rules-6">6. Swimming Pool</a>
+<a href="#house-rules-7">7. Use of the Cellar, Billiard Table and Outdoor Cooking Facilities</a>
+<a href="#house-rules-8">8. Quiet Hours and Respect for the Neighbourhood</a>
+<a href="#house-rules-9">9. Safety and Liability</a>
+<a href="#house-rules-10">10. Other Provisions</a>
+</details></aside>
+<article><p data-i="331"><b>Dear Guests,</b></p>
+<p data-i="332">A warm welcome to HALA!</p>
+<p data-i="333">We want you to feel at home, enjoy the house and garden, and make the most of your stay while respecting the surroundings and each other's safety.</p>
+<p data-i="334">Please take a moment to read and follow the house rules below.</p>
+<h2 id="house-rules-1">1. Check-in and Check-out</h2>
+<p data-i="336">The house is available from 3:00 pm on the day of arrival.</p>
+<p data-i="337">On the day of departure, please vacate the property by 10:00 am at the latest.</p>
+<p data-i="338">The entire HALA property is reserved exclusively for guests registered in advance.</p>
+<p data-i="339">HALA is advertised as comfortably accommodating up to 8 guests.</p>
+<p data-i="340">Guests are welcome to receive visitors. However, larger gatherings must be discussed with the host in advance, and the peace and quiet of the neighbourhood must be respected.</p>
+<h2 id="house-rules-2">2. Use of the House and Its Furnishings</h2>
+<p data-i="342">Please use the house, furniture, appliances, equipment and household items with care and for their intended purpose.</p>
+<p data-i="343">Drinking water: The tap water at HALA is excellent-quality, healthy karst water, naturally rich in minerals. However, its high mineral content means that limescale builds up very quickly on surfaces and appliances that come into contact with it. We do our best to remove deposits regularly, but please bear with us if you still notice some limescale in the bathrooms or on kitchen appliances.</p>
+<p data-i="344">When using the air conditioning, please keep doors and windows closed to ensure energy-efficient operation.</p>
+<p data-i="345">Please do not move furniture or furnishings, or take them outside the house.</p>
+<p data-i="346">Please take care to avoid damaging or staining indoor furnishings, textiles and decorative items.</p>
+<p data-i="347">Any malfunction, damage or accident must be reported to the host without delay.</p>
+<p data-i="348">Guests are liable for any damage they cause, in accordance with applicable laws.</p>
+<h2 id="house-rules-3">3. Smoking</h2>
+<p data-i="350">Smoking is strictly prohibited throughout the entire indoor area of the house, including the use of e-cigarettes and other tobacco products.</p>
+<p data-i="351">Smoking is permitted only in the garden and on the terraces.</p>
+<p data-i="352">Please dispose of cigarette butts exclusively in the designated ashtrays.</p>
+<p data-i="353">Please take care to ensure that cigarette ends and embers do not cause a fire.</p>
+<h2 id="house-rules-4">4. Pets</h2>
+<p data-i="355">Pets are not permitted anywhere on the HALA property, either inside the house or in the garden.</p>
+<h2 id="house-rules-5">5. Use of the Garden, Terraces and Steps</h2>
+<p data-i="357">The garden and outdoor leisure and recreation areas are freely accessible to guests.</p>
+<p data-i="358">Please take particular care around steep slopes, terrace edges and changes in level without protective railings.</p>
+<p data-i="359">Children may only use the garden and terraces under adult supervision.</p>
+<p data-i="360">The long flight of garden steps is intended for access, not for playing. Running, jumping and pushing on the steps are prohibited.</p>
+<p data-i="361">After dark, please use the designated, illuminated pathways.</p>
+<p data-i="362">Outdoor surfaces may become slippery when wet, so please take extra care in rainy or damp conditions.</p>
+<h2 id="house-rules-6">6. Swimming Pool</h2>
+<p data-i="364">The pool is approximately 150 cm deep. Please ensure that all swimmers take this into account.</p>
+<p data-i="365">Diving and jumping into the pool are prohibited.</p>
+<p data-i="366">Running, pushing or throwing others into the water is not permitted around the pool.</p>
+<p data-i="367">Children may use the pool only under continuous adult supervision. Guests who cannot swim must also be appropriately supervised while in the water.</p>
+<p data-i="368">Use of the swimming pool and jacuzzi is prohibited under the influence of alcohol.</p>
+<p data-i="369">Glasses and other glass items are not permitted in the pool area.</p>
+<p data-i="370">The surface around the pool may become slippery when wet.</p>
+<p data-i="371">Use of the swimming pool is at your own risk and subject to compliance with all safety rules.</p>
+<h2 id="house-rules-7">7. Use of the Cellar, Billiard Table and Outdoor Cooking Facilities</h2>
+<p data-i="373">Children may enter the cellar only when accompanied by an adult.</p>
+<p data-i="374">Please use the billiard table and all cellar furnishings with care and for their intended purpose.</p>
+<p data-i="375">When using the barbecue, pizza oven and summer kitchen, please take particular care to follow fire and general safety precautions.</p>
+<p data-i="376">Keep open flames and hot oven surfaces out of children's reach.</p>
+<p data-i="377">After use, please leave all cooking facilities in a safe condition and never leave a fire unattended.</p>
+<p data-i="378">During the winter season, the fireplace may be used with the firewood provided. Lighting and operating it must be carried out by a competent adult, and it may only be used with the fireplace door fully closed.</p>
+<p data-i="379">Never leave an open flame, embers or burning materials unattended.</p>
+<h2 id="house-rules-8">8. Quiet Hours and Respect for the Neighbourhood</h2>
+<p data-i="381">Please respect the peace and quiet of the neighbourhood and the neighbours' right to rest.</p>
+<p data-i="382">In particular, please avoid loud conversations, music and other disturbing noises between midnight and 10:00 am.</p>
+<p data-i="383">Please keep the volume at a considerate level when listening to music or enjoying outdoor gatherings.</p>
+<p data-i="384">Waste generated in the house and garden is collected selectively. Please dispose of properly sorted waste in the labelled bins located next to the cellar.</p>
+<p data-i="385">Please do not leave litter in the garden, among the plants or in any shared areas.</p>
+<h2 id="house-rules-9">9. Safety and Liability</h2>
+<p data-i="387">Please take care of your own safety and that of others while using the house and garden.</p>
+<p data-i="388">Adults accompanying children are responsible for their safety and must ensure that they are supervised at all times.</p>
+<p data-i="389">Guests must be aware of the risks associated with using the stairs, changes in level, terraces, swimming pool and outdoor facilities.</p>
+<p data-i="390">In the event of a fire, accident or injury, please notify the host immediately. In an emergency, call 112.</p>
+<p data-i="391"><b>Host's contact number:</b> <a href="tel:+36306545433">+36 30 654 5433</a></p>
+<p data-i="392">Address of HALA: 8230 Balatonfüred, Halasi köz – Boróka utca (Plot No. 4677), Hungary</p>
+<h2 id="house-rules-10">10. Other Provisions</h2>
+<p data-i="394">Please inform the host of any items found in the house or garden, as well as any valuables that may have been lost.</p>
+<p data-i="395">Before departure, please switch off all lights and electrical appliances that are not in use, and make sure all doors and windows are closed and locked.</p>
+<p data-i="396">Please return the keys as agreed with the host.</p>
+<p data-i="397">Any matters not covered by these House Rules shall be governed by the General Terms and Conditions (GTC) and applicable laws.</p>
+<p data-i="398">Thank you for taking care of HALA and helping us ensure that all our guests can enjoy a pleasant and safe stay!</p>
+</article></div><footer class="footer-bottom shell"><a href="index.html">HALA BALATON</a><a href="#house-rules">↑ Back to top</a></footer></main><script>
+const pages=[...document.querySelectorAll('main')];
+const small=matchMedia('(max-width:850px)');
+function resize(){document.querySelectorAll('details').forEach(el=>el.open=!small.matches)}
+function show(){
+ const target=document.getElementById(location.hash.slice(1));
+ const page=target?.closest('main')||pages[0];
+ pages.forEach(el=>el.hidden=el!==page);
+ document.documentElement.lang=page.lang;
+ document.title=page.querySelector('h1').textContent+' | HALA Balatonfüred';
+ if(small.matches)page.querySelector('details').open=false;
+ (target||page).scrollIntoView();
+}
+resize();show();small.addEventListener('change',resize);window.addEventListener('hashchange',show);
+</script></body></html>

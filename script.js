@@ -2,8 +2,59 @@
 const PROPERTY_NAME = 'Balaton House';
 const BOOKING_EMAIL = ''; // e.g. 'your-real-email@example.com'
 
+// Change this to a full street address or "latitude, longitude" to show the house.
+const MAP_LOCATION = '46.971304, 17.870268';
+const MAP_ZOOM = 17; // Use 17 for a closer street view.
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+const mapQuery = encodeURIComponent(MAP_LOCATION);
+const mapFrame = $('.location-map');
+const mapUrl = `https://maps.google.com/maps?q=${mapQuery}&z=${MAP_ZOOM}&output=embed`;
+
+$('#map-link').href =
+    `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+function loadMap() {
+    const section = mapFrame.parentElement;
+
+    function sizeMap() {
+        const width = section.clientWidth;
+        if (!width) return;
+
+        mapFrame.width = width;
+        mapFrame.style.width = width + "px";
+        mapFrame.style.maxWidth = "100%";
+        mapFrame.height = mapFrame.clientHeight || 320;
+
+        if (!mapFrame.hasAttribute('src')) {
+            mapFrame.loading = 'eager';
+            mapFrame.src = mapUrl;
+        }
+    }
+
+    sizeMap();
+
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(sizeMap).observe(section);
+    } else {
+        window.addEventListener('resize', sizeMap);
+    }
+}
+
+if ('IntersectionObserver' in window) {
+    const mapObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        mapObserver.disconnect();
+        requestAnimationFrame(loadMap);
+    }, { rootMargin: '200px 0px' });
+
+    mapObserver.observe(mapFrame);
+} else {
+    loadMap();
+}
+
 const header = $('#header');
 const menu = $('.menu-toggle');
 const links = $('#nav-links');
@@ -39,9 +90,16 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.06 });
   document.body.classList.add('js-reveal');
   $$('.reveal').forEach(el => observer.observe(el));
-  new IntersectionObserver(([entry]) => {
-    $('.mobile-book').classList.toggle('hide', entry.isIntersecting);
-  }, { threshold: 0.05 }).observe($('#booking'));
+  // Keep the floating booking button clear of the form and map controls.
+  const visibleSections = new Set();
+  const bookingObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleSections.add(entry.target);
+      else visibleSections.delete(entry.target);
+    }
+    $('.mobile-book').classList.toggle('hide', visibleSections.size > 0);
+  });
+  $$('#booking, #location').forEach(section => bookingObserver.observe(section));
 }
 
 // Gallery: use the same image sources as the thumbnails, so only HTML needs changing.
